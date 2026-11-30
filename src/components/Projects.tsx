@@ -5,7 +5,11 @@ import SectionHeading from './SectionHeading'
 // adding an object there, nothing here needs to change.
 export default function Projects() {
   return (
-    <section id="projects" aria-labelledby="projects-heading">
+    <section
+      id="projects"
+      aria-labelledby="projects-heading"
+      className="border-t border-ink-200 bg-white"
+    >
       <div className="mx-auto max-w-content px-6 py-20">
         <SectionHeading id="projects-heading" eyebrow="Projects" title="Things I've Built" />
 
