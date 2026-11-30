@@ -15,7 +15,7 @@ export default function Projects() {
               key={project.name}
               className={`flex flex-col gap-4 rounded-xl border border-ink-200 bg-white p-6 shadow-sm transition-shadow hover:shadow-md${project.featured ? ' sm:col-span-2' : ''}`}
             >
-              <div className="flex items-start justify-between gap-3">
+              <div className="flex flex-wrap items-start justify-between gap-3">
                 <div className="flex flex-col items-start gap-1.5">
                   <h3 className="text-lg font-semibold text-ink-950">{project.name}</h3>
                   {project.status && (
@@ -26,6 +26,33 @@ export default function Projects() {
                   )}
                 </div>
                 <div className="flex shrink-0 items-center gap-2">
+                  {project.storeUrl && (
+                    <a
+                      href={project.storeUrl}
+                      target="_blank"
+                      rel="noreferrer noopener"
+                      className="inline-flex items-center gap-1.5 rounded-md bg-accent-600 px-3 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-accent-500"
+                    >
+                      Google Play
+                      <span className="sr-only">
+                        {' '}
+                        ({project.name} store listing, opens in new tab)
+                      </span>
+                      <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth={2}
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        className="h-3.5 w-3.5"
+                        aria-hidden="true"
+                      >
+                        <path d="M7 17 17 7M7 7h10v10" />
+                      </svg>
+                    </a>
+                  )}
                   {project.downloadUrl && (
                     <a
                       href={project.downloadUrl}
