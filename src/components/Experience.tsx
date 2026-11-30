@@ -5,11 +5,7 @@ import SectionHeading from './SectionHeading'
 // array reverse-chronological (newest job first) when you add to it.
 export default function Experience() {
   return (
-    <section
-      id="experience"
-      aria-labelledby="experience-heading"
-      className="border-t border-ink-200 bg-white"
-    >
+    <section id="experience" aria-labelledby="experience-heading">
       <div className="mx-auto max-w-content px-6 py-20">
         <SectionHeading
           id="experience-heading"
