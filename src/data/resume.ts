@@ -227,7 +227,7 @@ export const projects: ProjectItem[] = [
       'Designed and deployed a Ktor + Exposed + PostgreSQL backend (Docker on Render, Neon) with JWT access/refresh auth, email verification and password reset, Flyway migrations, and rate limiting, kept in sync by a Mutex-serialized WorkManager push-then-pull worker.',
       'Shipped an AI “Bible Helper” (Gemma 4 on Cloudflare Workers AI behind a provider-agnostic, OpenAI-compatible client) that streams answers in 10 languages with verse citations, crisis handling, prompt-injection resistance, per-user daily quotas, and in-app reporting for Google Play’s AI-content policy, at $0/month.',
       'Gated it with a 57-question eval suite and a 20-question held-out set (automated checks, a rubric, blind A/B grading, and a release gate) across 16 prompt versions; naive RAG made answers worse, so shipped embedding-based routing to 70+ reviewed topic guides instead, raising blind-graded Good answers from 45% to 85% (held-out set: 35% to 85%).',
-      'Shipped search by meaning on pgvector over 31,102 verses after benchmarking 2 embedding models and 12 ranking variants (hybrid BM25 + vector RRF raised hit@10 from 53% to 63%), guarded by a 132-query held-out set.',
+      'Shipped hybrid search by meaning (pgvector vectors plus BM25 keywords, fused by RRF) over 31,102 verses after benchmarking 2 embedding models and 12 ranking variants: a modern translation plus keywords raised hit@10 from 53% to 63% (MRR 0.38 to 0.46), guarded by a 132-query held-out set.',
       'Fixed a cross-thread SQLite transaction crash and an Android 7–11 startup crash; 1,000+ unit tests and GitHub Actions CI cover the app and the server.',
     ],
   },
@@ -257,12 +257,12 @@ export const projects: ProjectItem[] = [
     status: 'In active development',
     description: [
       'Building a US tech-jobs aggregator in a pnpm monorepo: an Express 5 + TypeScript REST API with Zod-validated search, filtering, and pagination, and a responsive React 19 + Vite frontend with light and dark modes.',
-      'Ingests 11 sources every 6 hours on GitHub Actions (Greenhouse, Lever, Ashby, USAJobs, LinkedIn/Indeed listings via JSearch) with deduplication and per-source API budgets.',
+      'Built an ingestion pipeline for 11 sources (Greenhouse, Lever, Ashby, USAJobs, LinkedIn/Indeed listings via JSearch) with deduplication and per-source API budgets.',
       'Added accounts, saved jobs, application tracking, and a candidate profile that ranks “Jobs for you”; 300+ tests in CI.',
     ],
     inProgress: [
       'Full-text search with SQLite FTS5',
-      '$0 deployment on Vercel + Turso',
+      '$0 deployment on Vercel + Turso, which switches on ingestion every 6 hours on GitHub Actions',
     ],
   },
   {
