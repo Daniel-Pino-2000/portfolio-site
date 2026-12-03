@@ -29,7 +29,7 @@ export default function Projects() {
                     </span>
                   )}
                 </div>
-                <div className="flex shrink-0 items-center gap-2">
+                <div className="flex flex-wrap items-center gap-2">
                   {project.storeUrl && (
                     <a
                       href={project.storeUrl}
@@ -41,6 +41,33 @@ export default function Projects() {
                       <span className="sr-only">
                         {' '}
                         ({project.name} store listing, opens in new tab)
+                      </span>
+                      <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth={2}
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        className="h-3.5 w-3.5"
+                        aria-hidden="true"
+                      >
+                        <path d="M7 17 17 7M7 7h10v10" />
+                      </svg>
+                    </a>
+                  )}
+                  {project.liveUrl && (
+                    <a
+                      href={project.liveUrl}
+                      target="_blank"
+                      rel="noreferrer noopener"
+                      className="inline-flex items-center gap-1.5 rounded-md bg-accent-600 px-3 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-accent-500"
+                    >
+                      Live Demo
+                      <span className="sr-only">
+                        {' '}
+                        ({project.name} hosted demo, opens in new tab)
                       </span>
                       <svg
                         xmlns="http://www.w3.org/2000/svg"
@@ -76,6 +103,33 @@ export default function Projects() {
                         aria-hidden="true"
                       >
                         <path d="M12 3v12m0 0 4-4m-4 4-4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2" />
+                      </svg>
+                    </a>
+                  )}
+                  {project.docsUrl && (
+                    <a
+                      href={project.docsUrl}
+                      target="_blank"
+                      rel="noreferrer noopener"
+                      className="inline-flex items-center gap-1.5 rounded-md border border-ink-300 px-3 py-1.5 text-xs font-semibold text-ink-700 transition-colors hover:border-ink-400 hover:text-ink-950"
+                    >
+                      API Docs
+                      <span className="sr-only">
+                        {' '}
+                        ({project.name} API documentation, opens in new tab)
+                      </span>
+                      <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth={2}
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        className="h-3.5 w-3.5"
+                        aria-hidden="true"
+                      >
+                        <path d="M7 17 17 7M7 7h10v10" />
                       </svg>
                     </a>
                   )}
