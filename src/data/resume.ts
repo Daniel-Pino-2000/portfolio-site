@@ -194,6 +194,10 @@ export interface ProjectItem {
   githubUrl: string
   /** App store listing (e.g. Google Play), shown as the card's first link. */
   storeUrl?: string
+  /** Hosted demo of a web app, shown as the card's first link. */
+  liveUrl?: string
+  /** Public API documentation (e.g. FastAPI's /docs), shown next to GitHub. */
+  docsUrl?: string
   downloadUrl?: string
   /** Short badge shown next to the name, e.g. "In active development". */
   status?: string
@@ -233,11 +237,15 @@ export const projects: ProjectItem[] = [
   },
   {
     name: 'BiblioTech',
-    stack: ['Python', 'FastAPI', 'SQLAlchemy', 'MySQL', 'React', 'TypeScript', 'JWT'],
+    stack: ['Python', 'FastAPI', 'SQLAlchemy', 'MySQL', 'React', 'TypeScript', 'JWT', 'mypy', 'Docker', 'TiDB Cloud'],
     githubUrl: 'https://github.com/Daniel-Pino-2000/BiblioTech',
+    liveUrl: 'https://bibliotech-demo.onrender.com',
+    docsUrl: 'https://bibliotech-api-l96n.onrender.com/docs',
+    status: 'Live demo',
     description: [
       'Built a full-stack technical bookstore with a FastAPI + MySQL REST API (auto-generated OpenAPI docs) and a React 19 + TypeScript frontend, with JWT (OAuth2 password flow) authentication, role-based authorization, and a service layer separating routers, business logic, and ORM models.',
-      'Delivered catalog search, ratings and threaded comments, a shopping cart, and per-user wishlists, backed by Alembic-versioned migrations, a 27-test pytest suite, Docker Compose for local dev, and GitHub Actions CI.',
+      'Delivered catalog search, ratings and comments, a shopping cart, and per-user wishlists, backed by Alembic-versioned migrations, SQLAlchemy 2.0 typed models checked with mypy, a 32-test pytest suite, and Docker Compose for local dev.',
+      'Deployed it live at $0/month: the API as a Docker web service and the frontend as a static site on Render (declared in a render.yaml Blueprint), with a TiDB Cloud database over TLS, a health check, an idempotent demo-data seed, and one-click demo login. GitHub Actions CI runs mypy and the tests, and applies the migrations to a real TiDB server.',
     ],
   },
   {
