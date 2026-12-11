@@ -1,9 +1,9 @@
 // Single source of truth for site content, transcribed from
-// Daniel_Pino_Resume_Standard_2026-11-30 (.docx/.pdf; the PDF is also
+// Daniel_Pino_Resume_Standard_2026-12-11 (.docx/.pdf; the PDF is also
 // public/Daniel_Pino_Resume.pdf). `projects` may go deeper than the
 // one-page resume and is ordered with the strongest projects first; the
-// deeper TreasuredWord AI and search details come from
-// Daniel_Pino_Resume_AI_Engineer_2026-11-30.
+// deeper TreasuredWord and CodeHired AI details come from
+// Daniel_Pino_Resume_AI_Engineer_2026-12-11 and CodeHired's docs/agent_eval.md.
 
 export interface ContactInfo {
   name: string
@@ -32,7 +32,7 @@ export const contact: ContactInfo = {
 }
 
 export const summary =
-  'Software engineer and Magna Cum Laude Computer Science graduate (FIU, 3.8 GPA) who ships complete products. My flagship, TreasuredWord, is a 10-language Android app live on Google Play, backed by a Ktor/PostgreSQL API I built and deployed, an LLM-powered assistant, and search by meaning. I also build full-stack web apps (FastAPI + React, Express + TypeScript) and desktop tools, with 1,400+ automated tests and CI across my projects. Fluent in English and Spanish.'
+  'Software engineer and Magna Cum Laude Computer Science graduate (FIU, 3.8 GPA) who ships complete products. My flagship, TreasuredWord, is a 10-language Android app live on Google Play, backed by a Ktor/PostgreSQL API I built and deployed, an LLM-powered assistant, and search by meaning. CodeHired is a live job board with a tool-calling AI agent, tested with trajectory evals and built so it never saves anything without the user’s confirmation. I also build full-stack web apps (FastAPI + React, Express + TypeScript) and desktop tools, with 1,900+ automated tests and CI across my projects. Fluent in English and Spanish.'
 
 export interface SkillGroup {
   label: string
@@ -75,6 +75,7 @@ export const skillGroups: SkillGroup[] = [
       'Tailwind CSS',
       'PostgreSQL',
       'MySQL',
+      'SQLite/Turso',
       'REST APIs (OpenAPI, JWT/OAuth2)',
     ],
   },
@@ -82,11 +83,17 @@ export const skillGroups: SkillGroup[] = [
     label: 'AI & LLMs',
     items: [
       'LLM integration',
+      'Tool-calling agents',
+      'MCP',
       'Cloudflare Workers AI',
+      'Groq',
+      'Ollama',
       'OpenAI-compatible APIs',
+      'Structured outputs',
       'Prompt engineering',
+      'Prompt-injection defenses',
       'Embeddings & pgvector',
-      'LLM evals',
+      'LLM evals (trajectory, held-out, blind A/B)',
       'Claude Code',
     ],
   },
@@ -103,6 +110,7 @@ export const skillGroups: SkillGroup[] = [
       'Alembic',
       'JUnit',
       'pytest',
+      'Playwright',
       'detekt',
       'Gradle',
     ],
@@ -236,6 +244,41 @@ export const projects: ProjectItem[] = [
     ],
   },
   {
+    name: 'CodeHired',
+    stack: [
+      'TypeScript',
+      'Express 5',
+      'React 19',
+      'Turso (libSQL)',
+      'Python',
+      'FastAPI',
+      'MCP',
+      'Groq (gpt-oss-120b)',
+      'Ollama',
+      'Vercel',
+      'GitHub Actions',
+    ],
+    githubUrl: 'https://github.com/Daniel-Pino-2000/CodeHired',
+    liveUrl: 'https://codehired.vercel.app',
+    status: 'Live demo',
+    featured: true,
+    description: [
+      'Built and deployed a US tech-jobs board at $0/month: an Express 5 + TypeScript API and a React 19 + Vite app on Vercel with Turso (libSQL), serving 10,000+ jobs from 12 official or public APIs (Greenhouse, Lever, Ashby, SmartRecruiters, Workable, USAJobs, Adzuna, Jooble, JSearch, and remote job boards), ingested on a GitHub Actions schedule with deduplication, expiry of filled roles, and per-source API budgets.',
+      'Added accounts, saved jobs, application tracking, full-text search (SQLite FTS5), and a candidate profile with private resume upload that ranks every job in “Recommended for you”; 800+ unit, API, and Playwright end-to-end tests run in CI.',
+      'Built a tool-calling job-search agent in Python (FastAPI, plus an MCP server that Claude Code and other MCP clients can use) with 5 tools: search, job details, deterministic fit scoring, application tracking, and a save that waits for the user. Writes only create a pending action, so the evals recorded 0 unconfirmed writes in any run, even when an injected job posting fooled the model.',
+      'Designed a 30-task trajectory eval (tool choice, arguments, write confirmation, and prompt injection via job postings) plus 6 held-out injection tasks; revising tool schemas raised correct first-tool choice from 73% to 92% (granite4:tiny-h) and model-level injection resistance from 61% to 83% (qwen3:8b), three runs each.',
+      'Shipped an “Am I a good fit?” check: one structured-output call that quotes each hidden deal-breaker (citizenship, clearance, office days, years of experience), with code dropping any quote not found in the posting and letting the model only lower the rule-based score. On 24 labeled postings, Groq’s gpt-oss-120b found 19 of 20 deal-breakers with none wrong, quoted the posting correctly 47 of 47 times, and resisted 3 of 3 injected postings.',
+      'Kept it at $0: the agent runs as a Vercel Python function under a daily token budget (80% of Groq’s free tier, 5 messages per account), and every quota-limited feature stops at caps stored in the database.',
+    ],
+    inProgress: [
+      'Tailored resume and cover letter drafts that add no claim missing from the user’s resume',
+      'A daily digest of new jobs worth applying to',
+      'One model read per posting, shared across users',
+      'A Gemini Flash Lite fallback when Groq’s free budget runs out',
+      'The tool-schema eval on Groq’s gpt-oss-120b',
+    ],
+  },
+  {
     name: 'BiblioTech',
     stack: ['Python', 'FastAPI', 'SQLAlchemy', 'MySQL', 'React', 'TypeScript', 'JWT', 'mypy', 'Docker', 'TiDB Cloud'],
     githubUrl: 'https://github.com/Daniel-Pino-2000/BiblioTech',
@@ -256,21 +299,6 @@ export const projects: ProjectItem[] = [
     description: [
       'Built a Windows desktop search engine (Kotlin, Compose Desktop) that indexes local storage with a parallel, work-stealing fork-join walk into Apache Lucene, about 2x faster than a single-threaded walk (30K files, 28 cores), with debounced search-as-you-type, filtering and sorting, and cancellable searches.',
       'Made index rebuilds crash-safe (fresh temp directory, single-rename swap, rollback on failure) and added opt-in NTFS USN Journal reads for instant incremental updates; shipped an MSI installer with CI running 70+ JUnit 5 tests and detekt.',
-    ],
-  },
-  {
-    name: 'CodeHired',
-    stack: ['TypeScript', 'Node.js', 'Express 5', 'Zod', 'React 19', 'Vite', 'libSQL/Turso', 'GitHub Actions'],
-    githubUrl: 'https://github.com/Daniel-Pino-2000/CodeHired',
-    status: 'In active development',
-    description: [
-      'Building a US tech-jobs aggregator in a pnpm monorepo: an Express 5 + TypeScript REST API with Zod-validated search, filtering, and pagination, and a responsive React 19 + Vite frontend with light and dark modes.',
-      'Built an ingestion pipeline for 11 sources (Greenhouse, Lever, Ashby, USAJobs, LinkedIn/Indeed listings via JSearch) with deduplication and per-source API budgets.',
-      'Added accounts, saved jobs, application tracking, and a candidate profile that ranks “Jobs for you”; 300+ tests in CI.',
-    ],
-    inProgress: [
-      'Full-text search with SQLite FTS5',
-      '$0 deployment on Vercel + Turso, which switches on ingestion every 6 hours on GitHub Actions',
     ],
   },
   {
