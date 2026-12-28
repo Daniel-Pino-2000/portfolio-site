@@ -1,5 +1,5 @@
 // Single source of truth for site content, transcribed from
-// Daniel_Pino_Resume_Standard_2026-12-11 (.docx/.pdf; the PDF is also
+// Daniel_Pino_Resume_Standard_2026-12-28 (.docx/.pdf; the PDF is also
 // public/Daniel_Pino_Resume.pdf). `projects` may go deeper than the
 // one-page resume and is ordered with the strongest projects first; the
 // deeper TreasuredWord and CodeHired AI details come from
@@ -71,6 +71,7 @@ export const skillGroups: SkillGroup[] = [
       'Node.js',
       'Express',
       'React',
+      'Next.js',
       'Vite',
       'Tailwind CSS',
       'PostgreSQL',
@@ -103,6 +104,7 @@ export const skillGroups: SkillGroup[] = [
       'Git',
       'GitHub Actions',
       'Docker',
+      'AWS (S3, Cognito, Secrets Manager, KMS, CloudWatch)',
       'Render',
       'Vercel',
       'Neon',
@@ -175,10 +177,24 @@ export interface ExperienceItem {
 
 export const experience: ExperienceItem[] = [
   {
+    role: 'Software Developer (Internship)',
+    organization: 'Archangel Education + Technology',
+    location: 'North Miami Beach, FL',
+    date: 'August 2026 – October 2026',
+    bullets: [
+      'Built a classroom feature for PixelEDU, a campus communications and device management platform (Next.js, React, Node.js, PostgreSQL), that lets professors schedule Android screens, send slides, layouts, and videos to them, and run timed class activities; resolved conflicts when several screens were scheduled at once.',
+      'Fixed a race condition between concurrent requests sharing one API key by adding a request queue, and worked with the IT department on assigning keys following best practices.',
+      'Integrated Canva so users can import and edit slides and layouts, then send them to screens via the Radix device management API.',
+      'Co-developed AI features with a coworker: a Claude Opus assistant that turns requests into screen commands, and a slide improvement tool, testing multiple models, including Gemini.',
+      'Met with professors, stakeholders, and the PM, improved the feature based on their feedback, and wrote documentation.',
+      'Used AWS S3 for media, Cognito for accounts, Secrets Manager and KMS for credentials, and CloudWatch for monitoring.',
+    ],
+  },
+  {
     role: 'Programming Tutor',
     organization: 'Miami Dade College',
     location: 'Homestead, FL',
-    date: 'November 2024 – October 2026',
+    date: 'November 2024 – August 2026',
     bullets: [
       'Tutored 12+ students weekly, one-on-one and in small groups, on programming fundamentals, data structures, algorithms, object-oriented design, and debugging.',
       'Designed and led hands-on workshops that turned abstract CS concepts into practical coding exercises for students at mixed skill levels, helping raise grades and course engagement.',
