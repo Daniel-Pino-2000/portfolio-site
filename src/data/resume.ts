@@ -327,11 +327,14 @@ export const projects: ProjectItem[] = [
     ],
   },
   {
-    name: 'FileSharingApp',
-    stack: ['Python', 'Google Drive API', 'OAuth'],
-    githubUrl: 'https://github.com/Daniel-Pino-2000/FileSharingApp',
+    name: 'DocGo',
+    stack: ['Next.js', 'TypeScript', 'Tiptap', 'Drizzle', 'PostgreSQL (Neon)', 'Playwright'],
+    githubUrl: 'https://github.com/Daniel-Pino-2000/DocGo',
+    liveUrl: 'https://docgo-blush.vercel.app',
+    status: 'Live demo',
     description: [
-      'Developed a Python file-sharing application on the Google Drive API with OAuth authentication, batch upload and download of files and folders, real-time progress tracking, and folder navigation.',
+      'Built and deployed a document editor with rich-text formatting, autosave that never overwrites newer changes, and .txt, .md and .docx import.',
+      'Added sharing with editor and viewer roles, covered by 91 unit and API tests, a Playwright end-to-end test, and CI.',
     ],
   },
 ]
